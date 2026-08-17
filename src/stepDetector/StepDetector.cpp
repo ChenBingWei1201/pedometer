@@ -51,12 +51,20 @@ int StepDetector::getStepCount() {
 }
 
 void StepDetector::saveStepCount() {
-  EEPROM.write(0, this->stepCount);
+  EEPROM.writeInt(EEPROM_STEP_ADDR, this->stepCount);
   EEPROM.commit();
 }
 
 void StepDetector::loadStepCount() {
-  this->stepCount = EEPROM.readInt(0);
+  if (EEPROM.read(EEPROM_INIT_FLAG_ADDR) != 0x01) {
+    // EEPROM has never been initialized (a blank one reads 0xFF), so
+    // start the counter at zero instead of loading garbage.
+    this->stepCount = 0;
+    EEPROM.write(EEPROM_INIT_FLAG_ADDR, 0x01);
+    saveStepCount();
+  } else {
+    this->stepCount = EEPROM.readInt(EEPROM_STEP_ADDR);
+  }
 }
 
 void StepDetector::resetStepCount() {

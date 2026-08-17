@@ -13,5 +13,7 @@
 
 // EEPROM
 #define EEPROM_SIZE 256
+#define EEPROM_STEP_ADDR 0
+#define EEPROM_INIT_FLAG_ADDR 100
 
 #endif
